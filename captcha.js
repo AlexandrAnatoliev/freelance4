@@ -33,6 +33,42 @@
 
   let correct = null;
   let fails = 0;
+  let lockTimer = null;      // id интервала обратного отсчёта
+  let lockUntil = 0;         // timestamp, до которого действует блокировка
+  const LOCK_MS = 30000;     // длительность блокировки
+
+  /** Снимает блокировку и очищает таймер. */
+  function unlock() {
+    if (lockTimer) {
+      clearInterval(lockTimer);
+      lockTimer = null;
+    }
+    lockUntil = 0;
+    aEl.disabled = false;
+    sBtn.disabled = false;
+    aEl.classList.remove('error');
+  }
+
+  /** Блокирует ввод и кнопку на LOCK_MS, показывает обратный отсчёт. */
+  function lock() {
+    unlock();                      // на всякий случай снять прошлую
+    aEl.disabled = true;
+    sBtn.disabled = true;
+    lockUntil = Date.now() + LOCK_MS;
+
+    const tick = () => {
+      const left = Math.ceil((lockUntil - Date.now()) / 1000);
+      if (left <= 0) {
+        unlock();
+        mEl.textContent = 'Можно попробовать снова';
+        return;
+      }
+      mEl.textContent = `Неверный ответ. Повторите через ${left} с`;
+    };
+
+    tick();
+    lockTimer = setInterval(tick, 250);
+  }
 
   /**
    * Возвращает криптографически стойкое случайное целое в диапазоне [min, max).
@@ -52,6 +88,9 @@
    * очищает поле и сообщение, разблокирует элементы, запоминает ответ.
    */
   function make() {
+    unlock();
+    fails = 0;
+
     let a = rnd(1, 11);
     let b = rnd(1, 11);
     const op = rnd(0, 2) === 0 ? '+' : '-';
@@ -105,19 +144,20 @@
 
       // отправляем форму на page2.html
       form.submit();
+
+    } else {
+      fails++;
+      aEl.classList.add('error');
+
+      if (fails >= 3) {
+        // окончательная блокировка до нажатия «Другая капча»
+        aEl.disabled = true;
+        sBtn.disabled = true;
+        mEl.textContent = 'Слишком много попыток, обновите капчу';
       } else {
-        fails++;
-        aEl.classList.add('error');
-        if (fails >= 3) {
-          mEl.textContent = 'Слишком много попыток, обновите капчу';
-          aEl.disabled = true;
-          sBtn.disabled = true;
-          // rBtn не блокируем — по ней сбрасывается fails и создаётся новая капча
-        } else {
-          mEl.textContent = 'Неверный ответ, попробуйте снова';
-          setTimeout(make, 800);
-        }
+        lock();          // 30 секунд с обратным отсчётом
       }
+    }
   });
 
   make();
