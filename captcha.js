@@ -54,6 +54,7 @@
     unlock();                      // на всякий случай снять прошлую
     aEl.disabled = true;
     sBtn.disabled = true;
+    rBtn.disabled = true;
     lockUntil = Date.now() + LOCK_MS;
 
     const tick = () => {
