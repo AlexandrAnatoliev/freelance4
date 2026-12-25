@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Капча (клиентская, демо)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <h1>Капча (клиентская)</h1>
+
+  <form id="form">
+    <div class="captcha-block">
+      <div class="captcha-question" id="q">Загрузка…</div>
+      <input id="answer" type="text" class="captcha-input"
+             placeholder="Введите ответ" autocomplete="off" inputmode="numeric">
+      <div class="captcha-hint" id="msg"></div>
+      <button type="button" class="btn btn-refresh" id="refresh">↻ Другая капча</button>
+    </div>
+    <button type="submit" class="btn btn-back">Проверить</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  const WORDS = ['ноль','один','два','три','четыре','пять',
+                 'шесть','семь','восемь','девять','десять'];
+
+  const qEl  = document.getElementById('q');
+  const aEl  = document.getElementById('answer');
+  const mEl  = document.getElementById('msg');
+  const rBtn = document.getElementById('refresh');
+  const form = document.getElementById('form');
+
+  let correct = null;
+  let fails = 0;
+
+  function rnd(min, max) { // [min, max)
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return min + (buf[0] % (max - min));
+  }
+
+  function make() {
+    let a = rnd(1, 11);
+    let b = rnd(1, 11);
+    const op = rnd(0, 2) === 0 ? '+' : '-';
+    if (op === '-' && a < b) [a, b] = [b, a];
+    const question = `${WORDS[a]} ${op} ${b}`;
+    const answer   = op === '+' ? a + b : a - b;
+    qEl.textContent = `🤔 Сколько будет: ${question}?`;
+    aEl.value = '';
+    aEl.classList.remove('error');
+    mEl.textContent = '';
+    correct = answer;
+  }
+
+  rBtn.addEventListener('click', make);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = aEl.value.trim();
+    if (!/^-?\d+$/.test(val)) {
+      mEl.textContent = 'Введите ответ цифрой';
+      aEl.classList.add('error');
+      return;
+    }
+    if (parseInt(val, 10) === correct) {
+      mEl.textContent = '✅ Верно!';
+      aEl.classList.remove('error');
+      // ... отправляем форму или делаем редирект
+    } else {
+      fails++;
+      aEl.classList.add('error');
+      mEl.textContent = fails >= 3
+        ? 'Слишком много попыток, обновите капчу'
+        : 'Неверный ответ, попробуйте снова';
+      if (fails >= 3) { aEl.disabled = true; rBtn.disabled = true; }
+      setTimeout(make, 800);
+    }
+  });
+
+  make();
+})();
+</script>
+</body>
+</html>
