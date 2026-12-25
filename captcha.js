@@ -55,7 +55,10 @@
     let a = rnd(1, 11);
     let b = rnd(1, 11);
     const op = rnd(0, 2) === 0 ? '+' : '-';
-    if (op === '-' && a < b) [a, b] = [b, a];
+    if (op === '-' && a < b) 
+    {
+      [a, b] = [b, a];
+    }
     const question = `${WORDS[a]} ${op} ${b}`;
     const answer   = op === '+' ? a + b : a - b;
 
