@@ -33,7 +33,6 @@
 
   let correct = null;
   let fails = 0;
-  let passed = false;
 
   /**
    * Возвращает криптографически стойкое случайное целое в диапазоне [min, max).
@@ -56,7 +55,10 @@
     let a = rnd(1, 11);
     let b = rnd(1, 11);
     const op = rnd(0, 2) === 0 ? '+' : '-';
-    if (op === '-' && a < b) [a, b] = [b, a];
+    if (op === '-' && a < b) 
+    {
+      [a, b] = [b, a];
+    }
     const question = `${WORDS[a]} ${op} ${b}`;
     const answer   = op === '+' ? a + b : a - b;
 
@@ -69,7 +71,6 @@
     mEl.textContent = '';
     flag.value = '';
     correct = answer;
-    passed = false;
   }
 
   // обработчик "другая капча"
@@ -94,7 +95,6 @@
     // правильный ответ
     if (parseInt(val, 10) === correct) {
       aEl.classList.remove('error');
-      passed = true;
       fails = 0;
       flag.value = 'ok';
 
