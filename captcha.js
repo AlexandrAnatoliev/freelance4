@@ -1,4 +1,7 @@
 (function () {
+  const form = document.getElementById('form');
+  if(!form) return;
+
   const WORDS = ['ноль','один','два','три','четыре','пять',
                  'шесть','семь','восемь','девять','десять'];
 
@@ -7,7 +10,6 @@
   const mEl  = document.getElementById('msg');
   const rBtn = document.getElementById('refresh');
   const sBtn = document.getElementById('submitBtn');
-  const form = document.getElementById('form');
   const flag = document.getElementById('captchaFlag');
 
   let correct = null;
@@ -84,10 +86,12 @@
 })();
 
 (function () {
+  const el      = document.getElementById('result');
+  if(!el) return;
+
   const params  = new URLSearchParams(location.search);
   const captcha = params.get('captcha');
   const answer  = params.get('answer');
-  const el      = document.getElementById('result');
 
   // Без отметки captcha=ok — возвращаем на страницу с капчей
   if (captcha !== 'ok') {
