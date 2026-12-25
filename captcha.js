@@ -104,15 +104,20 @@
       sBtn.disabled = true;
 
       // отправляем форму на page2.html
-    } else {
-      fails++;
-      aEl.classList.add('error');
-      mEl.textContent = fails >= 3
-        ? 'Слишком много попыток, обновите капчу'
-        : 'Неверный ответ, попробуйте снова';
-      if (fails >= 3) { aEl.disabled = true; rBtn.disabled = true; };
-      setTimeout(make, 800);
-    }
+      form.submit();
+      } else {
+        fails++;
+        aEl.classList.add('error');
+        if (fails >= 3) {
+          mEl.textContent = 'Слишком много попыток, обновите капчу';
+          aEl.disabled = true;
+          sBtn.disabled = true;
+          // rBtn не блокируем — по ней сбрасывается fails и создаётся новая капча
+        } else {
+          mEl.textContent = 'Неверный ответ, попробуйте снова';
+          setTimeout(make, 800);
+        }
+      }
   });
 
   make();
