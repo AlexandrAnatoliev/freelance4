@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Готово</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <h1>✅ Капча пройдена</h1>
+  <p id="result">Загрузка…</p>
+  <a href="page1.html" class="btn btn-back">← Назад к капче</a>
+</div>
+
+<script>
+(function () {
+  const params  = new URLSearchParams(location.search);
+  const captcha = params.get('captcha');
+  const answer  = params.get('answer');
+  const el      = document.getElementById('result');
+
+  // Без отметки captcha=ok — возвращаем на страницу с капчей
+  if (captcha !== 'ok') {
+    location.replace('page1.html');
+    return;
+  }
+
+  el.textContent = answer
+    ? `Ваш ответ: ${answer}. Добро пожаловать!`
+    : 'Добро пожаловать!';
+})();
+</script>
+</body>
+</html>
