@@ -46,7 +46,6 @@
     lockUntil = 0;
     aEl.disabled = false;
     sBtn.disabled = false;
-    aEl.classList.remove('error');
   }
 
   /** Блокирует ввод и кнопку на LOCK_MS, показывает обратный отсчёт. */
