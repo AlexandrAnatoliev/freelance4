@@ -1,11 +1,12 @@
 (function () {
+  // работает на странице с капчей
   const form = document.getElementById('form');
   if(!form) return;
 
   const WORDS = ['ноль','один','два','три','четыре','пять',
                  'шесть','семь','восемь','девять','десять'];
 
-  const qEl  = document.getElementById('q');
+  const qEl  = document.getElementById('quest');
   const aEl  = document.getElementById('answer');
   const mEl  = document.getElementById('msg');
   const rBtn = document.getElementById('refresh');
@@ -16,12 +17,14 @@
   let fails = 0;
   let passed = false;
 
-  function rnd(min, max) { // [min, max)
+  // генератор случайных чисел
+  function rnd(min, max) {
     const buf = new Uint32Array(1);
     crypto.getRandomValues(buf);
     return min + (buf[0] % (max - min));
   }
 
+  // генерация нового примера
   function make() {
     let a = rnd(1, 11);
     let b = rnd(1, 11);
@@ -39,18 +42,23 @@
     mEl.textContent = '';
     flag.value = '';
     correct = answer;
-    fails = 0;
     passed = false;
   }
 
-  rBtn.addEventListener('click', make);
+  // обработчик "другая капча"
+  rBtn.addEventListener('click', () => {
+    fails = 0;
+    make();
+  });
 
+  // обработчик "проверить"
   form.addEventListener('submit', (e) => {
     // Если капча уже пройдена — пусть форма уходит на page2.html
     if (passed) return;
 
     e.preventDefault();
 
+    // валидация ввода
     const val = aEl.value.trim();
     if (!/^-?\d+$/.test(val)) {
       mEl.textContent = 'Введите ответ цифрой';
@@ -58,10 +66,12 @@
       return;
     }
 
+    // правильный ответ
     if (parseInt(val, 10) === correct) {
       mEl.textContent = '✅ Верно! Переходим…';
       aEl.classList.remove('error');
       passed = true;
+      fails = 0;
       flag.value = 'ok';
 
       // блокируем, чтобы не было повторной отправки/правок
@@ -86,6 +96,7 @@
 })();
 
 (function () {
+  // работает на странице на которую переходит капча
   const el      = document.getElementById('result');
   if(!el) return;
 
