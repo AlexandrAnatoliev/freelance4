@@ -14,16 +14,16 @@
   <form id="form" action="page2.html" method="get">
     <div class="captcha-block">
       <div class="captcha-question" id="quest">Загрузка…</div>
-      <input id="answer" name="answer" type="text" class="captcha-input"
+      <input id="answer" type="text" class="captcha-input"
              placeholder="Введите ответ" autocomplete="off" inputmode="numeric">
       <div class="captcha-hint" id="msg"></div>
-      <button type="button" class="btn btn-refresh" id="refresh">↻ Другая капча</button>
+      <button type="button" id="refresh">↻ Другая капча</button>
     </div>
 
     <!-- скрытое поле: выставляется в 'ok' только при верном ответе -->
     <input type="hidden" name="captcha" id="captchaFlag" value="">
 
-    <button type="submit" class="btn btn-back" id="submitBtn">Проверить</button>
+    <button type="submit" id="submitBtn">Проверить</button>
   </form>
 </div>
 

@@ -80,9 +80,7 @@
 
   // обработчик "проверить"
   form.addEventListener('submit', (e) => {
-    // Если капча уже пройдена — пусть форма уходит на page2.html
-    if (passed) return;
-
+    // предотвращает автоматический переход на страницу
     e.preventDefault();
 
     // валидация ввода
@@ -95,7 +93,6 @@
 
     // правильный ответ
     if (parseInt(val, 10) === correct) {
-      mEl.textContent = '✅ Верно! Переходим…';
       aEl.classList.remove('error');
       passed = true;
       fails = 0;
@@ -106,15 +103,14 @@
       rBtn.disabled = true;
       sBtn.disabled = true;
 
-      // даём увидеть «✅ Верно!» и отправляем форму на page2.html
-      setTimeout(() => form.submit(), 600);
+      // отправляем форму на page2.html
     } else {
       fails++;
       aEl.classList.add('error');
       mEl.textContent = fails >= 3
         ? 'Слишком много попыток, обновите капчу'
         : 'Неверный ответ, попробуйте снова';
-      if (fails >= 3) { aEl.disabled = true; rBtn.disabled = true; }
+      if (fails >= 3) { aEl.disabled = true; rBtn.disabled = true; };
       setTimeout(make, 800);
     }
   });
@@ -127,8 +123,7 @@
  * ========================================================================== */
 (function () {
   // работает на странице на которую переходит капча
-  const el = document.getElementById('result');
-  if (!el) return;
+  if (!document.getElementById('result')) return;
 
   const captcha = new URLSearchParams(location.search).get('captcha');
   if (captcha !== 'ok') {
