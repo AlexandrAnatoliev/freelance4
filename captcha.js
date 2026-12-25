@@ -127,8 +127,7 @@
  * ========================================================================== */
 (function () {
   // работает на странице на которую переходит капча
-  const el = document.getElementById('result');
-  if (!el) return;
+  if (!document.getElementById('result')) return;
 
   const captcha = new URLSearchParams(location.search).get('captcha');
   if (captcha !== 'ok') {
