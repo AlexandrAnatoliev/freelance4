@@ -131,7 +131,7 @@
     }
 
     // правильный ответ
-    if (parseInt(val, 10) === correct) {
+    if (Number.parseInt(val, 10) === correct) {
       aEl.classList.remove('error');
       fails = 0;
       flag.value = 'ok';
