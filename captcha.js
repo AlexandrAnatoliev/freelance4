@@ -33,7 +33,6 @@
 
   let correct = null;
   let fails = 0;
-  let passed = false;
 
   /**
    * Возвращает криптографически стойкое случайное целое в диапазоне [min, max).
@@ -69,7 +68,6 @@
     mEl.textContent = '';
     flag.value = '';
     correct = answer;
-    passed = false;
   }
 
   // обработчик "другая капча"
@@ -94,7 +92,6 @@
     // правильный ответ
     if (parseInt(val, 10) === correct) {
       aEl.classList.remove('error');
-      passed = true;
       fails = 0;
       flag.value = 'ok';
 
