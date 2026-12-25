@@ -114,7 +114,6 @@
 
   // обработчик "другая капча"
   rBtn.addEventListener('click', () => {
-    fails = 0;
     make();
   });
 
