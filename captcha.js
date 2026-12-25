@@ -104,6 +104,7 @@
       sBtn.disabled = true;
 
       // отправляем форму на page2.html
+      form.submit();
     } else {
       fails++;
       aEl.classList.add('error');
