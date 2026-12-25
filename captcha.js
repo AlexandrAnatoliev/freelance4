@@ -127,20 +127,11 @@
  * ========================================================================== */
 (function () {
   // работает на странице на которую переходит капча
-  const el      = document.getElementById('result');
-  if(!el) return;
+  const el = document.getElementById('result');
+  if (!el) return;
 
-  const params  = new URLSearchParams(location.search);
-  const captcha = params.get('captcha');
-  const answer  = params.get('answer');
-
-  // Без отметки captcha=ok — возвращаем на страницу с капчей
+  const captcha = new URLSearchParams(location.search).get('captcha');
   if (captcha !== 'ok') {
     location.replace('page1.html');
-    return;
   }
-
-  el.textContent = answer
-    ? `Ваш ответ: ${answer}. Добро пожаловать!`
-    : 'Добро пожаловать!';
 })();
