@@ -46,7 +46,6 @@
     lockUntil = 0;
     aEl.disabled = false;
     sBtn.disabled = false;
-    aEl.classList.remove('error');
   }
 
   /** Блокирует ввод и кнопку на LOCK_MS, показывает обратный отсчёт. */
@@ -54,6 +53,7 @@
     unlock();                      // на всякий случай снять прошлую
     aEl.disabled = true;
     sBtn.disabled = true;
+    rBtn.disabled = true;
     lockUntil = Date.now() + LOCK_MS;
 
     const tick = () => {
@@ -114,7 +114,6 @@
 
   // обработчик "другая капча"
   rBtn.addEventListener('click', () => {
-    fails = 0;
     make();
   });
 
@@ -132,7 +131,7 @@
     }
 
     // правильный ответ
-    if (parseInt(val, 10) === correct) {
+    if (Number.parseInt(val, 10) === correct) {
       aEl.classList.remove('error');
       fails = 0;
       flag.value = 'ok';
