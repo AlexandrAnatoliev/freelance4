@@ -82,3 +82,20 @@
 
   make();
 })();
+
+(function () {
+  const params  = new URLSearchParams(location.search);
+  const captcha = params.get('captcha');
+  const answer  = params.get('answer');
+  const el      = document.getElementById('result');
+
+  // Без отметки captcha=ok — возвращаем на страницу с капчей
+  if (captcha !== 'ok') {
+    location.replace('page1.html');
+    return;
+  }
+
+  el.textContent = answer
+    ? `Ваш ответ: ${answer}. Добро пожаловать!`
+    : 'Добро пожаловать!';
+})();
